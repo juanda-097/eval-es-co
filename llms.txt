@@ -1,0 +1,34 @@
+# eval-es-co: Colombian Spanish Eval for Fully Open LLMs
+
+> A small pilot evaluation (v0.2, 41 original prompts) of how well fully open language models, such as OLMo 3 7B Instruct and SmolLM2 1.7B Instruct, understand and write Colombian Spanish. Each prompt has a reference answer, a rubric and English translations. Data and text: CC-BY-4.0. Code: GPL-3.0-or-later. Author: Juan David Jaramillo Ortiz.
+
+This file follows the llms.txt format (https://llmstxt.org). AI agents should also read AGENTS.md, which gives the exact file schemas, how to run and grade, and the rules for reusing or adapting the format.
+
+## Docs
+
+- [README (GitHub)](https://github.com/juanda-097/eval-es-co/blob/main/README.md): full bilingual documentation: purpose, terms, methodology, results, file structure and how to reproduce.
+- [AGENTS.md](https://github.com/juanda-097/eval-es-co/blob/main/AGENTS.md): guide for AI agents and assistants: schemas, loading, running, grading, contribution rules and how to adapt the format to another dialect.
+- [Dataset card (Hugging Face)](https://huggingface.co/datasets/juanda097/eval-es-co): short bilingual card with fields, models, results, limitations and citation.
+- [Results table](https://github.com/juanda-097/eval-es-co/blob/main/results_table.md): grades per model, results by region and failure patterns.
+- [Grade review](https://github.com/juanda-097/eval-es-co/blob/main/revision.md): every prompt, model answer and grade side by side, Spanish with English translation.
+- [Changelog](https://github.com/juanda-097/eval-es-co/blob/main/CHANGELOG.md): changes by version.
+
+## Data
+
+- [prompts.jsonl](https://raw.githubusercontent.com/juanda-097/eval-es-co/main/prompts.jsonl): 41 prompts with id, category, region, registro, contenido, prompt, reference_answer, rubric and the English fields prompt_en, reference_answer_en, rubric_en.
+- [grades.jsonl](https://raw.githubusercontent.com/juanda-097/eval-es-co/main/grades.jsonl): 82 manual grades (41 per model) with grade (pass / partial / fail), reason and reason_en.
+- [OLMo 3 7B Instruct answers](https://raw.githubusercontent.com/juanda-097/eval-es-co/main/results/olmo-3_7b-instruct.jsonl): raw answers with the generation settings.
+- [SmolLM2 1.7B Instruct answers](https://raw.githubusercontent.com/juanda-097/eval-es-co/main/results/smollm2_1.7b-instruct-q8_0.jsonl): raw answers with the generation settings.
+- [Hugging Face dataset](https://huggingface.co/datasets/juanda097/eval-es-co): mirror of the data, loadable with the datasets library (configs "prompts" and "grades").
+
+## Code
+
+- [run_eval.py](https://github.com/juanda-097/eval-es-co/blob/main/run_eval.py): sends the prompts to one local Ollama model and saves raw answers. Usage: python3 run_eval.py <model> <output_file> [id ...].
+- [make_revision.py](https://github.com/juanda-097/eval-es-co/blob/main/make_revision.py): builds revision.md from the prompts, results and grades.
+- [LICENSE-code](https://github.com/juanda-097/eval-es-co/blob/main/LICENSE-code): GNU GPL v3 text for the code.
+
+## Español
+
+> Evaluación piloto (v0.2, 41 prompts originales) de qué tan bien entienden y escriben español colombiano los modelos de lenguaje totalmente abiertos, como OLMo 3 7B Instruct y SmolLM2 1.7B Instruct. Cada prompt tiene respuesta de referencia, rúbrica y traducción al inglés. Datos y textos: CC-BY-4.0. Código: GPL-3.0-or-later. Autor: Juan David Jaramillo Ortiz.
+
+Los enlaces de arriba llevan a la documentación, los datos y el código. Los agentes de IA deben leer también AGENTS.md, que explica los esquemas de los archivos, cómo ejecutar y calificar, y las reglas para reutilizar o adaptar el formato a otro dialecto.

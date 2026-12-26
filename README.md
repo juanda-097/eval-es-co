@@ -14,7 +14,7 @@ tags:
 # Colombian Spanish Pilot Eval for Fully Open LLMs (v0.2)
 
 **Author:** Juan David. Hugging Face: [juanda097](https://huggingface.co/juanda097). GitHub: [juanda-097](https://github.com/juanda-097).
-**Status:** pilot v0.2, draft. Not published yet.  
+**Status:** pilot v0.2. Published on [GitHub](https://github.com/juanda-097/eval-es-co) and [Hugging Face](https://huggingface.co/datasets/juanda097/eval-es-co). / **Estado:** piloto v0.2, publicado en GitHub y Hugging Face.  
 **Languages / Idiomas:** English first, then Spanish / inglés primero, luego español. Each prompt, reference answer, rubric and grade reason has an English translation for readers; the models are evaluated only on the Spanish prompt. / Cada prompt, respuesta de referencia, rúbrica y motivo de nota tiene una traducción al inglés para los lectores; los modelos se evalúan solo con el prompt en español.
 **Licenses:** data and text under CC-BY-4.0. Code (`run_eval.py`, `make_revision.py`) under GPL-3.0-or-later (see `LICENSE-code`).
 
@@ -197,6 +197,7 @@ See `results_table.md` for each grade, and `revision.md` for every full answer n
 | `make_revision.py` | Helper script that builds `revision.md`. GPL-3.0-or-later. |
 | `CHANGELOG.md` | List of changes by version. Bilingual (English first, then Spanish). |
 | `LICENSE-code` | GNU GPL v3 text, for the code. |
+| `llms.txt`, `AGENTS.md` | Index and guide for AI models and agents that read, reuse or adapt this project (schemas, grading, contribution rules). |
 | `results/fallos-gpu/` | Cut outputs from the GPU failure during es-co-023. |
 | `results/vueltas-cpu-023/` | CPU runs of es-co-023, copied into the main result files. |
 | `v0.1-respaldo/` | Local backup of the v0.1 files. |
@@ -431,6 +432,7 @@ Las notas de cada respuesta están en `results_table.md`, y todas las respuestas
 | `make_revision.py` | Script auxiliar que arma `revision.md`. GPL-3.0-or-later. |
 | `CHANGELOG.md` | Lista de cambios por versión. Bilingüe (inglés primero, luego español). |
 | `LICENSE-code` | Texto de la licencia GNU GPL v3, para el código. |
+| `llms.txt`, `AGENTS.md` | Índice y guía para modelos y agentes de IA que lean, reutilicen o adapten este proyecto (esquemas, calificación, reglas de contribución). |
 | `results/fallos-gpu/` | Respuestas cortadas por la falla de la GPU durante es-co-023. |
 | `results/vueltas-cpu-023/` | Ejecuciones en CPU de es-co-023, copiadas a los archivos principales de resultados. |
 | `v0.1-respaldo/` | Copia local de los archivos de v0.1. |
