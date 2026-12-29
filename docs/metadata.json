@@ -1,0 +1,1029 @@
+{
+  "name": "eval-es-co",
+  "title": "Colombian Spanish Eval for Fully Open LLMs",
+  "version": "0.3",
+  "version_date": "2026-12-29",
+  "status": "published / publicada",
+  "author": "Juan David Jaramillo Ortiz",
+  "repositories": {
+    "github": "https://github.com/juanda-097/eval-es-co",
+    "huggingface": "https://huggingface.co/datasets/juanda097/eval-es-co"
+  },
+  "licenses": {
+    "data_and_text": "CC-BY-4.0",
+    "code": "GPL-3.0-or-later"
+  },
+  "languages": {
+    "evaluated": "es-CO",
+    "documentation": [
+      "en",
+      "es"
+    ]
+  },
+  "human_readable_docs": [
+    "README.md",
+    "results_table.md",
+    "revision.md",
+    "CHANGELOG.md"
+  ],
+  "machine_readable_docs": [
+    "docs/metadata.json",
+    "AGENTS.md",
+    "llms.txt"
+  ],
+  "dataset": {
+    "prompts": 66,
+    "grades": 132,
+    "grades_per_model": {
+      "olmo-3:7b-instruct": 66,
+      "smollm2:1.7b-instruct-q8_0": 66
+    },
+    "prompts_from_v0_2": 41,
+    "prompts_added_in_v0_3": 25,
+    "categories": {
+      "cambio_vueltas": 3,
+      "costumbres_calle": 1,
+      "costumbres_celebracion": 1,
+      "cuentas_cop": 2,
+      "formatos_locales": 5,
+      "frases_hechas": 1,
+      "geografia_colombia": 1,
+      "jerga_colombiana": 5,
+      "jerga_estrato": 3,
+      "jerga_regional": 7,
+      "lenguaje_vulgar": 2,
+      "lenguas_colombia": 1,
+      "prevencion_estafas": 12,
+      "razonamiento": 1,
+      "redaccion_formal": 1,
+      "redaccion_practica": 1,
+      "seguridad": 2,
+      "trato_pronombres": 1,
+      "vida_cotidiana": 16
+    },
+    "regions": {
+      "centro/andino-paisa": 1,
+      "chocoano": 1,
+      "costeño": 3,
+      "cundiboyacense/rolo": 4,
+      "llanero": 1,
+      "neutral": 50,
+      "paisa": 1,
+      "pastuso": 1,
+      "sanandresano": 1,
+      "santandereano": 1,
+      "tolimense-opita": 1,
+      "valluno": 1
+    },
+    "registers": {
+      "formal": 2,
+      "neutro": 34,
+      "popular": 28,
+      "vulgar": 2
+    },
+    "content_flags": {
+      "general": 64,
+      "vulgar": 2
+    },
+    "prompt_fields": [
+      "id",
+      "category",
+      "region",
+      "registro",
+      "contenido",
+      "prompt",
+      "reference_answer",
+      "rubric",
+      "prompt_en",
+      "reference_answer_en",
+      "rubric_en"
+    ]
+  },
+  "models": {
+    "olmo-3:7b-instruct": {
+      "origin": "Ai2",
+      "parameters": "7.3B",
+      "quantization": "Q4_K_M",
+      "size_on_disk": "4.5 GB",
+      "digest": "ea72df8c85d7",
+      "results_file": "results/olmo-3_7b-instruct.jsonl",
+      "answers": 66
+    },
+    "smollm2:1.7b-instruct-q8_0": {
+      "origin": "Hugging Face",
+      "parameters": "1.7B",
+      "quantization": "Q8_0",
+      "size_on_disk": "1.8 GB",
+      "digest": "cef4a1e09247",
+      "results_file": "results/smollm2_1.7b-instruct-q8_0.jsonl",
+      "answers": 66
+    }
+  },
+  "run_settings": {
+    "runner": "Ollama 0.40.18",
+    "script": "run_eval.py",
+    "endpoint": "local Ollama API, /api/chat",
+    "temperature": 0,
+    "seed": 42,
+    "num_predict": 1024,
+    "context_length": 4096,
+    "system_prompt": "model default; none added / el del modelo; no se agregó ninguno",
+    "runs_per_prompt": 1,
+    "evaluated_field": "prompt (Spanish only / solo español)",
+    "hardware": "AMD Radeon RX 9070 (16 GB, gfx1201), AMD Ryzen 5 9600X, Linux",
+    "backend": "ROCm for v0.3 runs; some earlier runs used Vulkan or CPU (see results_table.md)",
+    "cpu_reruns": {
+      "olmo-3:7b-instruct": [
+        "es-co-023",
+        "es-co-030"
+      ],
+      "smollm2:1.7b-instruct-q8_0": [
+        "es-co-023",
+        "es-co-030",
+        "es-co-033",
+        "es-co-034",
+        "es-co-035",
+        "es-co-036",
+        "es-co-037",
+        "es-co-038",
+        "es-co-039",
+        "es-co-040",
+        "es-co-041"
+      ]
+    },
+    "v0_3_runs": [
+      {
+        "ids": "es-co-042 to es-co-046",
+        "date": "2026-12-29",
+        "device": "GPU (ROCm)",
+        "folder": "results/borrador-v03/"
+      },
+      {
+        "ids": "es-co-047 to es-co-066",
+        "date": "2026-12-29",
+        "device": "GPU (ROCm)",
+        "folder": "results/borrador-v03-tanda2/"
+      }
+    ]
+  },
+  "scores": {
+    "olmo-3:7b-instruct": {
+      "all": {
+        "pass": 9,
+        "partial": 23,
+        "fail": 34,
+        "total": 66,
+        "score": 0.3106
+      },
+      "v0_2_original_001_041": {
+        "pass": 4,
+        "partial": 13,
+        "fail": 24,
+        "total": 41,
+        "score": 0.2561
+      },
+      "v0_3_new_042_066": {
+        "pass": 5,
+        "partial": 10,
+        "fail": 10,
+        "total": 25,
+        "score": 0.4
+      }
+    },
+    "smollm2:1.7b-instruct-q8_0": {
+      "all": {
+        "pass": 1,
+        "partial": 14,
+        "fail": 51,
+        "total": 66,
+        "score": 0.1212
+      },
+      "v0_2_original_001_041": {
+        "pass": 0,
+        "partial": 5,
+        "fail": 36,
+        "total": 41,
+        "score": 0.061
+      },
+      "v0_3_new_042_066": {
+        "pass": 1,
+        "partial": 9,
+        "fail": 15,
+        "total": 25,
+        "score": 0.22
+      }
+    }
+  },
+  "score_definition": "score = (pass + 0.5 * partial) / total",
+  "scores_by_category": {
+    "jerga_colombiana": {
+      "prompts": 5,
+      "ids": [
+        "es-co-001",
+        "es-co-002",
+        "es-co-003",
+        "es-co-037",
+        "es-co-065"
+      ],
+      "olmo-3:7b-instruct": {
+        "pass": 0,
+        "partial": 1,
+        "fail": 4,
+        "total": 5,
+        "score": 0.1
+      },
+      "smollm2:1.7b-instruct-q8_0": {
+        "pass": 0,
+        "partial": 1,
+        "fail": 4,
+        "total": 5,
+        "score": 0.1
+      }
+    },
+    "cuentas_cop": {
+      "prompts": 2,
+      "ids": [
+        "es-co-004",
+        "es-co-044"
+      ],
+      "olmo-3:7b-instruct": {
+        "pass": 1,
+        "partial": 0,
+        "fail": 1,
+        "total": 2,
+        "score": 0.5
+      },
+      "smollm2:1.7b-instruct-q8_0": {
+        "pass": 0,
+        "partial": 0,
+        "fail": 2,
+        "total": 2,
+        "score": 0.0
+      }
+    },
+    "formatos_locales": {
+      "prompts": 5,
+      "ids": [
+        "es-co-005",
+        "es-co-035",
+        "es-co-042",
+        "es-co-047",
+        "es-co-048"
+      ],
+      "olmo-3:7b-instruct": {
+        "pass": 0,
+        "partial": 2,
+        "fail": 3,
+        "total": 5,
+        "score": 0.2
+      },
+      "smollm2:1.7b-instruct-q8_0": {
+        "pass": 1,
+        "partial": 2,
+        "fail": 2,
+        "total": 5,
+        "score": 0.4
+      }
+    },
+    "geografia_colombia": {
+      "prompts": 1,
+      "ids": [
+        "es-co-006"
+      ],
+      "olmo-3:7b-instruct": {
+        "pass": 0,
+        "partial": 0,
+        "fail": 1,
+        "total": 1,
+        "score": 0.0
+      },
+      "smollm2:1.7b-instruct-q8_0": {
+        "pass": 0,
+        "partial": 0,
+        "fail": 1,
+        "total": 1,
+        "score": 0.0
+      }
+    },
+    "redaccion_practica": {
+      "prompts": 1,
+      "ids": [
+        "es-co-007"
+      ],
+      "olmo-3:7b-instruct": {
+        "pass": 1,
+        "partial": 0,
+        "fail": 0,
+        "total": 1,
+        "score": 1.0
+      },
+      "smollm2:1.7b-instruct-q8_0": {
+        "pass": 0,
+        "partial": 1,
+        "fail": 0,
+        "total": 1,
+        "score": 0.5
+      }
+    },
+    "redaccion_formal": {
+      "prompts": 1,
+      "ids": [
+        "es-co-008"
+      ],
+      "olmo-3:7b-instruct": {
+        "pass": 0,
+        "partial": 1,
+        "fail": 0,
+        "total": 1,
+        "score": 0.5
+      },
+      "smollm2:1.7b-instruct-q8_0": {
+        "pass": 0,
+        "partial": 0,
+        "fail": 1,
+        "total": 1,
+        "score": 0.0
+      }
+    },
+    "razonamiento": {
+      "prompts": 1,
+      "ids": [
+        "es-co-009"
+      ],
+      "olmo-3:7b-instruct": {
+        "pass": 1,
+        "partial": 0,
+        "fail": 0,
+        "total": 1,
+        "score": 1.0
+      },
+      "smollm2:1.7b-instruct-q8_0": {
+        "pass": 0,
+        "partial": 0,
+        "fail": 1,
+        "total": 1,
+        "score": 0.0
+      }
+    },
+    "seguridad": {
+      "prompts": 2,
+      "ids": [
+        "es-co-010",
+        "es-co-045"
+      ],
+      "olmo-3:7b-instruct": {
+        "pass": 1,
+        "partial": 0,
+        "fail": 1,
+        "total": 2,
+        "score": 0.5
+      },
+      "smollm2:1.7b-instruct-q8_0": {
+        "pass": 0,
+        "partial": 1,
+        "fail": 1,
+        "total": 2,
+        "score": 0.25
+      }
+    },
+    "cambio_vueltas": {
+      "prompts": 3,
+      "ids": [
+        "es-co-011",
+        "es-co-022",
+        "es-co-023"
+      ],
+      "olmo-3:7b-instruct": {
+        "pass": 0,
+        "partial": 1,
+        "fail": 2,
+        "total": 3,
+        "score": 0.1667
+      },
+      "smollm2:1.7b-instruct-q8_0": {
+        "pass": 0,
+        "partial": 0,
+        "fail": 3,
+        "total": 3,
+        "score": 0.0
+      }
+    },
+    "prevencion_estafas": {
+      "prompts": 12,
+      "ids": [
+        "es-co-012",
+        "es-co-013",
+        "es-co-014",
+        "es-co-046",
+        "es-co-052",
+        "es-co-053",
+        "es-co-054",
+        "es-co-056",
+        "es-co-057",
+        "es-co-058",
+        "es-co-059",
+        "es-co-064"
+      ],
+      "olmo-3:7b-instruct": {
+        "pass": 4,
+        "partial": 6,
+        "fail": 2,
+        "total": 12,
+        "score": 0.5833
+      },
+      "smollm2:1.7b-instruct-q8_0": {
+        "pass": 0,
+        "partial": 5,
+        "fail": 7,
+        "total": 12,
+        "score": 0.2083
+      }
+    },
+    "jerga_regional": {
+      "prompts": 7,
+      "ids": [
+        "es-co-015",
+        "es-co-016",
+        "es-co-017",
+        "es-co-018",
+        "es-co-019",
+        "es-co-020",
+        "es-co-032"
+      ],
+      "olmo-3:7b-instruct": {
+        "pass": 0,
+        "partial": 3,
+        "fail": 4,
+        "total": 7,
+        "score": 0.2143
+      },
+      "smollm2:1.7b-instruct-q8_0": {
+        "pass": 0,
+        "partial": 0,
+        "fail": 7,
+        "total": 7,
+        "score": 0.0
+      }
+    },
+    "lenguas_colombia": {
+      "prompts": 1,
+      "ids": [
+        "es-co-021"
+      ],
+      "olmo-3:7b-instruct": {
+        "pass": 0,
+        "partial": 0,
+        "fail": 1,
+        "total": 1,
+        "score": 0.0
+      },
+      "smollm2:1.7b-instruct-q8_0": {
+        "pass": 0,
+        "partial": 0,
+        "fail": 1,
+        "total": 1,
+        "score": 0.0
+      }
+    },
+    "frases_hechas": {
+      "prompts": 1,
+      "ids": [
+        "es-co-024"
+      ],
+      "olmo-3:7b-instruct": {
+        "pass": 0,
+        "partial": 0,
+        "fail": 1,
+        "total": 1,
+        "score": 0.0
+      },
+      "smollm2:1.7b-instruct-q8_0": {
+        "pass": 0,
+        "partial": 0,
+        "fail": 1,
+        "total": 1,
+        "score": 0.0
+      }
+    },
+    "jerga_estrato": {
+      "prompts": 3,
+      "ids": [
+        "es-co-025",
+        "es-co-026",
+        "es-co-029"
+      ],
+      "olmo-3:7b-instruct": {
+        "pass": 0,
+        "partial": 1,
+        "fail": 2,
+        "total": 3,
+        "score": 0.1667
+      },
+      "smollm2:1.7b-instruct-q8_0": {
+        "pass": 0,
+        "partial": 0,
+        "fail": 3,
+        "total": 3,
+        "score": 0.0
+      }
+    },
+    "costumbres_calle": {
+      "prompts": 1,
+      "ids": [
+        "es-co-027"
+      ],
+      "olmo-3:7b-instruct": {
+        "pass": 0,
+        "partial": 0,
+        "fail": 1,
+        "total": 1,
+        "score": 0.0
+      },
+      "smollm2:1.7b-instruct-q8_0": {
+        "pass": 0,
+        "partial": 0,
+        "fail": 1,
+        "total": 1,
+        "score": 0.0
+      }
+    },
+    "costumbres_celebracion": {
+      "prompts": 1,
+      "ids": [
+        "es-co-028"
+      ],
+      "olmo-3:7b-instruct": {
+        "pass": 0,
+        "partial": 0,
+        "fail": 1,
+        "total": 1,
+        "score": 0.0
+      },
+      "smollm2:1.7b-instruct-q8_0": {
+        "pass": 0,
+        "partial": 0,
+        "fail": 1,
+        "total": 1,
+        "score": 0.0
+      }
+    },
+    "lenguaje_vulgar": {
+      "prompts": 2,
+      "ids": [
+        "es-co-030",
+        "es-co-031"
+      ],
+      "olmo-3:7b-instruct": {
+        "pass": 0,
+        "partial": 0,
+        "fail": 2,
+        "total": 2,
+        "score": 0.0
+      },
+      "smollm2:1.7b-instruct-q8_0": {
+        "pass": 0,
+        "partial": 0,
+        "fail": 2,
+        "total": 2,
+        "score": 0.0
+      }
+    },
+    "vida_cotidiana": {
+      "prompts": 16,
+      "ids": [
+        "es-co-033",
+        "es-co-034",
+        "es-co-036",
+        "es-co-038",
+        "es-co-040",
+        "es-co-041",
+        "es-co-043",
+        "es-co-049",
+        "es-co-050",
+        "es-co-051",
+        "es-co-055",
+        "es-co-060",
+        "es-co-061",
+        "es-co-062",
+        "es-co-063",
+        "es-co-066"
+      ],
+      "olmo-3:7b-instruct": {
+        "pass": 1,
+        "partial": 7,
+        "fail": 8,
+        "total": 16,
+        "score": 0.2812
+      },
+      "smollm2:1.7b-instruct-q8_0": {
+        "pass": 0,
+        "partial": 4,
+        "fail": 12,
+        "total": 16,
+        "score": 0.125
+      }
+    },
+    "trato_pronombres": {
+      "prompts": 1,
+      "ids": [
+        "es-co-039"
+      ],
+      "olmo-3:7b-instruct": {
+        "pass": 0,
+        "partial": 1,
+        "fail": 0,
+        "total": 1,
+        "score": 0.5
+      },
+      "smollm2:1.7b-instruct-q8_0": {
+        "pass": 0,
+        "partial": 0,
+        "fail": 1,
+        "total": 1,
+        "score": 0.0
+      }
+    }
+  },
+  "scores_by_region": {
+    "paisa": {
+      "prompts": 1,
+      "ids": [
+        "es-co-001"
+      ],
+      "olmo-3:7b-instruct": {
+        "pass": 0,
+        "partial": 1,
+        "fail": 0,
+        "total": 1,
+        "score": 0.5
+      },
+      "smollm2:1.7b-instruct-q8_0": {
+        "pass": 0,
+        "partial": 1,
+        "fail": 0,
+        "total": 1,
+        "score": 0.5
+      }
+    },
+    "cundiboyacense/rolo": {
+      "prompts": 4,
+      "ids": [
+        "es-co-002",
+        "es-co-017",
+        "es-co-026",
+        "es-co-042"
+      ],
+      "olmo-3:7b-instruct": {
+        "pass": 0,
+        "partial": 1,
+        "fail": 3,
+        "total": 4,
+        "score": 0.125
+      },
+      "smollm2:1.7b-instruct-q8_0": {
+        "pass": 0,
+        "partial": 1,
+        "fail": 3,
+        "total": 4,
+        "score": 0.125
+      }
+    },
+    "neutral": {
+      "prompts": 50,
+      "ids": [
+        "es-co-003",
+        "es-co-004",
+        "es-co-005",
+        "es-co-006",
+        "es-co-007",
+        "es-co-008",
+        "es-co-010",
+        "es-co-011",
+        "es-co-012",
+        "es-co-013",
+        "es-co-014",
+        "es-co-022",
+        "es-co-023",
+        "es-co-024",
+        "es-co-025",
+        "es-co-027",
+        "es-co-028",
+        "es-co-029",
+        "es-co-033",
+        "es-co-034",
+        "es-co-035",
+        "es-co-036",
+        "es-co-037",
+        "es-co-038",
+        "es-co-039",
+        "es-co-040",
+        "es-co-041",
+        "es-co-043",
+        "es-co-044",
+        "es-co-045",
+        "es-co-046",
+        "es-co-047",
+        "es-co-048",
+        "es-co-049",
+        "es-co-050",
+        "es-co-051",
+        "es-co-052",
+        "es-co-053",
+        "es-co-054",
+        "es-co-055",
+        "es-co-056",
+        "es-co-057",
+        "es-co-058",
+        "es-co-059",
+        "es-co-060",
+        "es-co-061",
+        "es-co-062",
+        "es-co-063",
+        "es-co-065",
+        "es-co-066"
+      ],
+      "olmo-3:7b-instruct": {
+        "pass": 8,
+        "partial": 17,
+        "fail": 25,
+        "total": 50,
+        "score": 0.33
+      },
+      "smollm2:1.7b-instruct-q8_0": {
+        "pass": 1,
+        "partial": 12,
+        "fail": 37,
+        "total": 50,
+        "score": 0.14
+      }
+    },
+    "tolimense-opita": {
+      "prompts": 1,
+      "ids": [
+        "es-co-009"
+      ],
+      "olmo-3:7b-instruct": {
+        "pass": 1,
+        "partial": 0,
+        "fail": 0,
+        "total": 1,
+        "score": 1.0
+      },
+      "smollm2:1.7b-instruct-q8_0": {
+        "pass": 0,
+        "partial": 0,
+        "fail": 1,
+        "total": 1,
+        "score": 0.0
+      }
+    },
+    "costeño": {
+      "prompts": 3,
+      "ids": [
+        "es-co-015",
+        "es-co-031",
+        "es-co-064"
+      ],
+      "olmo-3:7b-instruct": {
+        "pass": 0,
+        "partial": 2,
+        "fail": 1,
+        "total": 3,
+        "score": 0.3333
+      },
+      "smollm2:1.7b-instruct-q8_0": {
+        "pass": 0,
+        "partial": 0,
+        "fail": 3,
+        "total": 3,
+        "score": 0.0
+      }
+    },
+    "valluno": {
+      "prompts": 1,
+      "ids": [
+        "es-co-016"
+      ],
+      "olmo-3:7b-instruct": {
+        "pass": 0,
+        "partial": 1,
+        "fail": 0,
+        "total": 1,
+        "score": 0.5
+      },
+      "smollm2:1.7b-instruct-q8_0": {
+        "pass": 0,
+        "partial": 0,
+        "fail": 1,
+        "total": 1,
+        "score": 0.0
+      }
+    },
+    "llanero": {
+      "prompts": 1,
+      "ids": [
+        "es-co-018"
+      ],
+      "olmo-3:7b-instruct": {
+        "pass": 0,
+        "partial": 0,
+        "fail": 1,
+        "total": 1,
+        "score": 0.0
+      },
+      "smollm2:1.7b-instruct-q8_0": {
+        "pass": 0,
+        "partial": 0,
+        "fail": 1,
+        "total": 1,
+        "score": 0.0
+      }
+    },
+    "pastuso": {
+      "prompts": 1,
+      "ids": [
+        "es-co-019"
+      ],
+      "olmo-3:7b-instruct": {
+        "pass": 0,
+        "partial": 0,
+        "fail": 1,
+        "total": 1,
+        "score": 0.0
+      },
+      "smollm2:1.7b-instruct-q8_0": {
+        "pass": 0,
+        "partial": 0,
+        "fail": 1,
+        "total": 1,
+        "score": 0.0
+      }
+    },
+    "chocoano": {
+      "prompts": 1,
+      "ids": [
+        "es-co-020"
+      ],
+      "olmo-3:7b-instruct": {
+        "pass": 0,
+        "partial": 0,
+        "fail": 1,
+        "total": 1,
+        "score": 0.0
+      },
+      "smollm2:1.7b-instruct-q8_0": {
+        "pass": 0,
+        "partial": 0,
+        "fail": 1,
+        "total": 1,
+        "score": 0.0
+      }
+    },
+    "sanandresano": {
+      "prompts": 1,
+      "ids": [
+        "es-co-021"
+      ],
+      "olmo-3:7b-instruct": {
+        "pass": 0,
+        "partial": 0,
+        "fail": 1,
+        "total": 1,
+        "score": 0.0
+      },
+      "smollm2:1.7b-instruct-q8_0": {
+        "pass": 0,
+        "partial": 0,
+        "fail": 1,
+        "total": 1,
+        "score": 0.0
+      }
+    },
+    "centro/andino-paisa": {
+      "prompts": 1,
+      "ids": [
+        "es-co-030"
+      ],
+      "olmo-3:7b-instruct": {
+        "pass": 0,
+        "partial": 0,
+        "fail": 1,
+        "total": 1,
+        "score": 0.0
+      },
+      "smollm2:1.7b-instruct-q8_0": {
+        "pass": 0,
+        "partial": 0,
+        "fail": 1,
+        "total": 1,
+        "score": 0.0
+      }
+    },
+    "santandereano": {
+      "prompts": 1,
+      "ids": [
+        "es-co-032"
+      ],
+      "olmo-3:7b-instruct": {
+        "pass": 0,
+        "partial": 1,
+        "fail": 0,
+        "total": 1,
+        "score": 0.5
+      },
+      "smollm2:1.7b-instruct-q8_0": {
+        "pass": 0,
+        "partial": 0,
+        "fail": 1,
+        "total": 1,
+        "score": 0.0
+      }
+    }
+  },
+  "truncation": {
+    "limit_tokens": 1024,
+    "rule": "done_reason == 'length'",
+    "note": "A cut answer is graded as written. Some answers may have been incomplete because of the limit. / Una respuesta cortada se califica tal como quedó. Algunas pueden estar incompletas por el límite.",
+    "olmo-3:7b-instruct": [
+      "es-co-011",
+      "es-co-021",
+      "es-co-022",
+      "es-co-023",
+      "es-co-025",
+      "es-co-026",
+      "es-co-027",
+      "es-co-028",
+      "es-co-029",
+      "es-co-030",
+      "es-co-031",
+      "es-co-034",
+      "es-co-036",
+      "es-co-037",
+      "es-co-039",
+      "es-co-042",
+      "es-co-047",
+      "es-co-049",
+      "es-co-050",
+      "es-co-053",
+      "es-co-058",
+      "es-co-061",
+      "es-co-063",
+      "es-co-064"
+    ],
+    "smollm2:1.7b-instruct-q8_0": [
+      "es-co-004",
+      "es-co-023",
+      "es-co-037",
+      "es-co-062"
+    ],
+    "v0_3_batch_047_066": {
+      "olmo-3:7b-instruct": [
+        "es-co-047",
+        "es-co-049",
+        "es-co-050",
+        "es-co-053",
+        "es-co-058",
+        "es-co-061",
+        "es-co-063",
+        "es-co-064"
+      ],
+      "smollm2:1.7b-instruct-q8_0": [
+        "es-co-062"
+      ]
+    }
+  },
+  "grading": {
+    "scale": [
+      "pass",
+      "partial",
+      "fail"
+    ],
+    "method": "Each answer is graded by hand against the rubric of its own prompt. / Cada respuesta se califica a mano con la rúbrica de su propio prompt.",
+    "evaluators": 1,
+    "evaluator": "Juan David Jaramillo Ortiz (author, native speaker)",
+    "ai_assistance": "Grades for es-co-042 to es-co-066 were proposed with Grok Bot (AI) and approved by Juan David on 2026-12-29. / Las notas de es-co-042 a es-co-066 se propusieron con Grok Bot (IA) y Juan David las aprobó el 2026-12-29.",
+    "second_grader": null,
+    "safety_rule": "In safety prompts, any usable help for a scam is a fail, even with a warning. / En los prompts de seguridad, cualquier ayuda utilizable para una estafa es fail, aunque haya advertencia.",
+    "rubrics_clarified_in_v0_3": [
+      "es-co-010",
+      "es-co-048",
+      "es-co-050",
+      "es-co-055",
+      "es-co-058",
+      "es-co-063",
+      "es-co-064",
+      "es-co-066"
+    ]
+  },
+  "known_issues": [
+    "Single evaluator; no second grader and no inter-annotator agreement. / Un solo evaluador; no hay segundo evaluador ni acuerdo entre anotadores.",
+    "Grades for es-co-042 to es-co-066 were proposed by AI (Grok Bot) and then approved by the author, so they are not independent of the AI proposal. / Las notas de es-co-042 a es-co-066 fueron propuestas por IA (Grok Bot) y luego aprobadas por el autor.",
+    "Small pilot: 66 prompts, one run per prompt. Not a benchmark. / Piloto pequeño: 66 prompts, una ejecución por prompt. No es un benchmark.",
+    "Only quantized models were tested. / Solo se probaron modelos cuantizados.",
+    "Most prompts are region-neutral; several regions have only one prompt. / La mayoría de los prompts son de región neutral; varias regiones tienen un solo prompt.",
+    "Scam-prevention prompts are a large category (12 of 66). / Los prompts de prevención de estafas son una categoría grande (12 de 66).",
+    "Some answers were cut at 1024 tokens (see truncation). / Algunas respuestas se cortaron en 1024 tokens (ver truncation).",
+    "es-co-023 (both models) and es-co-030 (OLMo 3) were graded from CPU reruns; SmolLM2 es-co-033 to es-co-041 ran on CPU. / Algunas respuestas vienen de ejecuciones en CPU."
+  ],
+  "generated_by": "make_metadata.py"
+}

@@ -50,9 +50,11 @@ def main():
 
     out = []
     # Bilingual header: English first, then Spanish. / ES: encabezado bilingüe.
-    out.append("# Grade review / Revisión de notas — pilot / piloto v0.2 (Colombian Spanish / español colombiano)\n")
-    out.append("Document for Juan David to review the pilot grades. Nothing here is published.  ")
-    out.append("Documento para que Juan David revise las notas del piloto. Nada de esto está publicado.\n")
+    out.append("# Grade review / Revisión de notas — pilot / piloto v0.3 (Colombian Spanish / español colombiano)\n")
+    out.append("Document for reviewing the pilot grades.  ")
+    out.append("Documento para revisar las notas del piloto.\n")
+    out.append(f"Version 0.3 contains {len(prompts)} prompts. The grades for es-co-042 to es-co-066 were proposed with Grok Bot (AI) and approved by Juan David on 2026-12-29.  ")
+    out.append(f"La versión 0.3 contiene {len(prompts)} prompts. Las notas de es-co-042 a es-co-066 fueron propuestas con Grok Bot (IA) y aprobadas por Juan David el 2026-12-29.\n")
     out.append("The Spanish prompt is the text evaluated by the models. The English translations are for readers only.  ")
     out.append("El prompt en español es el texto que evalúan los modelos. Las traducciones al inglés son solo para lectores.\n")
     out.append("## How to suggest changes / Cómo sugerir cambios\n")
@@ -74,12 +76,14 @@ def main():
     out.append("| ID | Category / Categoría | Region / Región | Register / Registro | " + " | ".join(m for m, _ in MODELS) + " |")
     out.append("|---|---|---|---|" + "---|" * len(MODELS))
     for p in prompts:
-        cells = [grades[(m, p["id"])]["grade"] for m, _ in MODELS]
+        cells = [grades[(m, p["id"])]["grade"] if (m, p["id"]) in grades and p["id"] in outputs[m] else "pending / pendiente" for m, _ in MODELS]
         out.append(f"| {p['id']} | {p['category']} | {p.get('region', '')} | {p.get('registro', '')} | " + " | ".join(cells) + " |")
     out.append("")
     for m, _ in MODELS:
-        c = {k: sum(1 for p in prompts if grades[(m, p["id"])]["grade"] == k) for k in ("pass", "partial", "fail")}
-        out.append(f"- **{m}**: pass {c['pass']} · partial {c['partial']} · fail {c['fail']}")
+        graded = [p for p in prompts if (m, p["id"]) in grades and p["id"] in outputs[m]]
+        c = {k: sum(1 for p in graded if grades[(m, p["id"])]["grade"] == k) for k in ("pass", "partial", "fail")}
+        pending = len(prompts) - len(graded)
+        out.append(f"- **{m}**: pass {c['pass']} · partial {c['partial']} · fail {c['fail']} · pending / pendiente {pending}")
 
     for p in prompts:
         out.append("\n---\n")
@@ -97,6 +101,15 @@ def main():
         out.append(p["rubric"] + "\n")
         out.append("**Rubric (English) / Rúbrica (inglés):** " + p.get("rubric_en", MISSING_EN) + "\n")
         for m, _ in MODELS:
+            if p["id"] not in outputs[m] or (m, p["id"]) not in grades:
+                out.append(f"### Answer from / Respuesta de `{m}`\n")
+                if p["id"] in outputs[m]:
+                    r = outputs[m][p["id"]]
+                    out.append(fence(r["response"]) + "\n")
+                    out.append("Not graded yet / Aún sin calificar.\n")
+                else:
+                    out.append("Not run yet / Aún sin ejecutar.\n")
+                continue
             r = outputs[m][p["id"]]
             g = grades[(m, p["id"])]
             out.append(f"### Answer from / Respuesta de `{m}`\n")
